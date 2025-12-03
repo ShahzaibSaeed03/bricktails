@@ -1,0 +1,47 @@
+/* Base block reveal (logo, video, icons, opt-in, footer) */
+.summery  {
+  font-family: "Oswald", sans-serif !important;
+}
+.reveal-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal-section--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Summary heading / blocks that come from side */
+.reveal-section.side-right {
+  transform: translateX(40px);
+}
+
+.reveal-section.side-left {
+  transform: translateX(-40px);
+}
+
+.reveal-section.side-right.reveal-section--visible,
+.reveal-section.side-left.reveal-section--visible {
+  transform: translateX(0);
+}
+
+/* Line-by-line animation inside summary paragraphs */
+.line-reveal {
+  display: block;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  transition-delay: var(--delay, 0ms);
+}
+
+.line-reveal.side-left {
+  transform: translateX(0);
+}
+
+.line-reveal--visible {
+  opacity: 1;
+  transform: translateX(0);
+}

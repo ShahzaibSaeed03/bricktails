@@ -1,0 +1,101 @@
+<div class="min-h-screen bg-black text-white overflow-x-hidden">
+  <!-- MAIN COLUMN -->
+  <div class="w-full sm:max-w-3xl mx-auto bg-black flex flex-col gap-0 px-1 py-5">
+    <!-- LOGO -->
+    <div class="flex justify-center mx-auto w-full mb-3">
+      <img src="logo.jpg" alt="BrickTales Logo" class="w-72 h-28 object-contain" />
+    </div>
+
+    <!-- VIDEO -->
+<div class="rounded-2xl overflow-hidden mb-2">
+  <iframe
+    class="w-full h-[250px] sm:h-[320px]"
+    src="https://www.youtube.com/embed/WXP4gxg3kgo?autoplay=1&mute=1&loop=1&playlist=WXP4gxg3kgo"
+    title="BRICK TALES Video"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
+
+
+
+
+    <!-- SUMMARY SECTION -->
+    <section class="mt-6 space-y-12 text-left max-w-3xl mx-auto summery">
+      <div class="space-y-4" *ngFor="let block of summaryBlocks; let i = index">
+        <h3 #revealEl
+          class="reveal-section side-right text-center text-[24px] sm:text-[28px] font-semibold text-gray-300"
+          [style.--delay.ms]="100 + i * 100">
+          {{ block.title }}
+        </h3>
+        <p class="text-[17px] sm:text-[18px] leading-relaxed text-gray-200 font-normal">
+          <span *ngFor="let line of block.lines; let j = index" #lineReveal class="line-reveal"
+            [ngClass]="j % 2 === 0 ? 'side-right' : 'side-left'" [style.--delay.ms]="j * 160">
+            {{ line }}
+          </span>
+        </p>
+      </div>
+    </section>
+    <!-- AVAILABLE ON -->
+    <section class="mt-4">
+      <h1 #revealEl class="reveal-section text-[22px] sm:text-[24px] font-semibold mb-3 text-center"
+        style="--delay: 160ms">
+        Available On
+      </h1>
+
+      <div #revealEl class="reveal-section grid grid-cols-4 gap-4" style="--delay: 220ms">
+        <a href="https://www.youtube.com/@bricktalestv" target="_blank" class="group flex flex-col items-center gap-2">
+          <div
+            class="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-gradient-to-b from-neutral-900 to-black border border-neutral-700/70
+                   flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:border-red-500/80">
+            <i class="fa-brands fa-youtube text-[26px] sm:text-[28px] text-[#FF0000]"></i>
+          </div>
+        </a>
+
+        <a href="https://open.spotify.com/show/2vcd7SoGwilo1f0DMUOAH1?si=GolsXmUfQbmaNyj2mRqnbw" target="_blank" class="group flex flex-col items-center gap-2">
+          <div
+            class="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-gradient-to-b from-neutral-900 to-black border border-neutral-700/70
+                   flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:border-[#1DB954]">
+            <i class="fa-brands fa-spotify text-[24px] sm:text-[26px] text-[#1DB954]"></i>
+          </div>
+        </a>
+
+        <a href="https://podcasts.apple.com/us/podcast/bricktales/id1855737502" target="_blank" class="group flex flex-col items-center gap-2">
+          <div class="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-gradient-to-tr from-[#A445FF] via-[#E14FFF] to-[#FF7AE5]
+                   border border-purple-400/60 flex items-center justify-center transition-all duration-300
+                   group-hover:scale-110 group-hover:border-purple-200">
+            <i class="fa-solid fa-podcast text-[22px] sm:text-[24px] text-white"></i>
+          </div>
+        </a>
+
+        <a href="https://www.pandora.com/podcast/bricktales/PC:1001111431" target="_blank" class="group flex flex-col items-center gap-2">
+          <div
+            class="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-gradient-to-b from-neutral-900 to-black border border-[#1261CE]/70
+                   flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:border-[#3A86FF]">
+            <span class="font-semibold text-[22px] sm:text-[24px] text-[#3A86FF]">P</span>
+          </div>
+        </a>
+      </div>
+    </section>
+    <!-- OPT-IN BOX -->
+    <section class="mt-6">
+      <form #revealEl class="reveal-section space-y-3" style="--delay: 200ms" (ngSubmit)="onSubmit()">
+        <input type="email" [(ngModel)]="email" name="email" placeholder="Enter your best email address" required class="w-full rounded-md bg-white text-black text-[13px] sm:text-[14px] placeholder:text-gray-400 py-3.5 px-4
+                 focus:outline-none focus:ring-2 focus:ring-[#FFC938] focus:ring-offset-2 focus:ring-offset-black" />
+        <button type="submit" class="w-full rounded-md bg-[#FFC938] text-black font-semibold text-[18px] sm:text-[20px] tracking-wide py-3.5
+                 hover:bg-[#FFD95A] transition-colors duration-200">
+          Get BRICK TALES Updates
+        </button>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <p #revealEl class="reveal-section mt-5 text-[12px] sm:text-[13px] text-gray-500 text-center"
+      style="--delay: 260ms">
+      © 2025 BrickTales. All Rights Reserved.
+      <a href="#" class="underline hover:text-gray-400">Privacy Policy</a>
+    </p>
+  </div>
+</div>
