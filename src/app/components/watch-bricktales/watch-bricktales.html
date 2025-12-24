@@ -1,0 +1,182 @@
+<div class="relative w-full h-[60vh] md:h-screen overflow-hidden">
+  <!-- Background image -->
+  <div
+    class="absolute inset-0 bg-cover bg-center"
+    [ngStyle]="{ 'background-image': 'url(' + backgroundImage + ')' }"
+  ></div>
+
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 bg-black/70"></div>
+
+  <!-- ✅ Simple Top Green Text -->
+  <div
+    class="absolute top-6 left-1/2 transform -translate-x-1/2 text-center z-20"
+  >
+    <p class="text-[14px] text-red-500 font-medium">
+      Thanks for joining! Your free guide will be sent shortly.<br />
+      In the meantime, check out Bricktales’ latest episodes below!
+    </p>
+  </div>
+
+  <!-- Center content -->
+  <div
+    class="relative z-10 w-full h-full flex flex-col items-center justify-center text-center px-4"
+  >
+    <!-- Logo -->
+    <img
+      [src]="logoSrc"
+      alt="Brick Tales"
+      class="w-56 sm:w-72 md:w-56 mb-6 mix-blend-screen"
+    />
+
+    <!-- Tagline -->
+    <p class="text-white text-lg sm:text-xl md:text-2xl font-medium mb-4">
+      {{ tagline }}
+    </p>
+  </div>
+</div>
+
+<!-- AVAILABLE ON -->
+<section class="mt-8 relative z-20">
+    <h1 class="reveal-section text-white text-[22px] sm:text-[24px] font-semibold mb-4 text-center">
+        Available On
+    </h1>
+
+    <div class="reveal-section rounded-2xl bg-black/60 border border-neutral-800/80 divide-y divide-neutral-800/80"
+        style="--delay: 220ms">
+
+        <!-- YOUTUBE -->
+        <a *ngIf="youtubeLink" [href]="youtubeLink" target="_blank"
+            class="group flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5">
+            <div class="flex items-center gap-4">
+                <div class="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-gradient-to-b from-neutral-900 to-black
+                    border border-neutral-700/70 flex items-center justify-center
+                    transition-all duration-300 group-hover:scale-110 group-hover:border-red-500/80">
+                    <i class="fa-brands fa-youtube text-[22px] sm:text-[24px] text-[#FF0000]"></i>
+                </div>
+                <div class="text-left">
+                    <p class="text-sm sm:text-base font-semibold text-white">YouTube</p>
+                    <p class="text-xs sm:text-sm text-neutral-400">Subscription</p>
+                </div>
+            </div>
+            <button type="button" class="ml-4 inline-flex items-center gap-2 rounded-full border border-neutral-600/80 px-4 py-1.5
+                     text-xs sm:text-sm text-neutral-100 bg-neutral-900/60
+                     group-hover:bg-neutral-800 group-hover:border-white transition-colors">
+                <i class="fa-regular fa-circle-play text-[14px]"></i>
+                <span>Watch</span>
+            </button>
+        </a>
+
+        <!-- RUMBLE -->
+        <a *ngIf="rumbleLink" [href]="rumbleLink" target="_blank"
+            class="group flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5">
+            <div class="flex items-center gap-4">
+                <div class="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-gradient-to-b from-neutral-900 to-black
+         border border-neutral-700/70 flex items-center justify-center
+         transition-all duration-300 group-hover:scale-110 group-hover:border-green-400">
+                    <img src="/rumble.png" alt="Rumble" class="w-6 h-6" />
+                </div>
+
+                <div class="text-left">
+                    <p class="text-sm sm:text-base font-semibold text-white">Rumble</p>
+                    <p class="text-xs sm:text-sm text-neutral-400">Subscription</p>
+                </div>
+            </div>
+            <button type="button" class="ml-4 inline-flex items-center gap-2 rounded-full border border-neutral-600/80 px-4 py-1.5
+                     text-xs sm:text-sm text-neutral-100 bg-neutral-900/60
+                     group-hover:bg-neutral-800 group-hover:border-green-400 transition-colors">
+                <i class="fa-regular fa-circle-play text-[14px]"></i>
+                <span>Watch</span>
+            </button>
+        </a>
+
+        <!-- SPOTIFY -->
+        <a *ngIf="spotifyLink" [href]="spotifyLink" target="_blank"
+            class="group flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5">
+            <div class="flex items-center gap-4">
+                <div class="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-gradient-to-b from-neutral-900 to-black
+                    border border-neutral-700/70 flex items-center justify-center
+                    transition-all duration-300 group-hover:scale-110 group-hover:border-[#1DB954]">
+                    <i class="fa-brands fa-spotify text-[20px] sm:text-[22px] text-[#1DB954]"></i>
+                </div>
+                <div class="text-left">
+                    <p class="text-sm sm:text-base font-semibold text-white">Spotify</p>
+                    <p class="text-xs sm:text-sm text-neutral-400">Subscription</p>
+                </div>
+            </div>
+            <button type="button" class="ml-4 inline-flex items-center gap-2 rounded-full border border-neutral-600/80 px-4 py-1.5
+                     text-xs sm:text-sm text-neutral-100 bg-neutral-900/60
+                     group-hover:bg-neutral-800 group-hover:border-[#1DB954] transition-colors">
+                <i class="fa-regular fa-circle-play text-[14px]"></i>
+                <span>Listen</span>
+            </button>
+        </a>
+
+        <!-- AMAZON MUSIC -->
+        <a *ngIf="amazonMusicLink" [href]="amazonMusicLink" target="_blank"
+            class="group flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5">
+            <div class="flex items-center gap-4">
+                <div class="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-gradient-to-b from-neutral-900 to-black
+                    border border-neutral-700/70 flex items-center justify-center
+                    transition-all duration-300 group-hover:scale-110 group-hover:border-yellow-400">
+                    <i class="fa-brands fa-amazon text-[18px] sm:text-[20px] text-white"></i>
+                </div>
+                <div class="text-left">
+                    <p class="text-sm sm:text-base font-semibold text-white">Amazon Music</p>
+                    <p class="text-xs sm:text-sm text-neutral-400">Subscription</p>
+                </div>
+            </div>
+            <button type="button" class="ml-4 inline-flex items-center gap-2 rounded-full border border-neutral-600/80 px-4 py-1.5
+                     text-xs sm:text-sm text-neutral-100 bg-neutral-900/60
+                     group-hover:bg-neutral-800 group-hover:border-yellow-400 transition-colors">
+                <i class="fa-regular fa-circle-play text-[14px]"></i>
+                <span>Listen</span>
+            </button>
+        </a>
+
+        <!-- PANDORA -->
+        <a *ngIf="pandoraLink" [href]="pandoraLink" target="_blank"
+            class="group flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5">
+            <div class="flex items-center gap-4">
+                <div class="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-gradient-to-b from-neutral-900 to-black
+                    border border-[#1261CE]/70 flex items-center justify-center
+                    transition-all duration-300 group-hover:scale-110 group-hover:border-[#3A86FF]">
+                    <span class="font-semibold text-[18px] sm:text-[20px] text-[#3A86FF]">P</span>
+                </div>
+                <div class="text-left">
+                    <p class="text-sm sm:text-base font-semibold text-white">Pandora</p>
+                    <p class="text-xs sm:text-sm text-neutral-400">Subscription</p>
+                </div>
+            </div>
+            <button type="button" class="ml-4 inline-flex items-center gap-2 rounded-full border border-neutral-600/80 px-4 py-1.5
+                     text-xs sm:text-sm text-neutral-100 bg-neutral-900/60
+                     group-hover:bg-neutral-800 group-hover:border-[#3A86FF] transition-colors">
+                <i class="fa-regular fa-circle-play text-[14px]"></i>
+                <span>Listen</span>
+            </button>
+        </a>
+
+        <!-- APPLE PODCAST -->
+        <a *ngIf="applePodcastLink" [href]="applePodcastLink" target="_blank"
+            class="group flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5">
+            <div class="flex items-center gap-4">
+                <div class="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-gradient-to-tr from-[#A445FF] via-[#E14FFF] to-[#FF7AE5]
+                    border border-purple-400/60 flex items-center justify-center
+                    transition-all duration-300 group-hover:scale-110 group-hover:border-purple-200">
+                    <i class="fa-solid fa-podcast text-[18px] sm:text-[20px] text-white"></i>
+                </div>
+                <div class="text-left">
+                    <p class="text-sm sm:text-base font-semibold text-white">Apple Podcasts</p>
+                    <p class="text-xs sm:text-sm text-neutral-400">Subscription</p>
+                </div>
+            </div>
+            <button type="button" class="ml-4 inline-flex items-center gap-2 rounded-full border border-neutral-600/80 px-4 py-1.5
+                     text-xs sm:text-sm text-neutral-100 bg-neutral-900/60
+                     group-hover:bg-neutral-800 group-hover:border-purple-300 transition-colors">
+                <i class="fa-regular fa-circle-play text-[14px]"></i>
+                <span>Listen</span>
+            </button>
+        </a>
+
+    </div>
+</section>
