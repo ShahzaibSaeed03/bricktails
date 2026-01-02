@@ -27,14 +27,24 @@ constructor(
   private router: Router
 ) {}
 
-   ngOnInit() {
-        this.router.events.subscribe((evt: any) => {
-            if (!(evt instanceof NavigationEnd)) {
-                return;
-            }
-            window.scrollTo(0, 0) // for example
-        });
-    }
+ showDownloadPopup = true;
+
+  ngOnInit() {
+    this.router.events.subscribe((evt: any) => {
+      if (evt instanceof NavigationEnd) {
+        window.scrollTo(0, 0);
+      }
+    });
+
+    // Optional delay for smoother UX
+    setTimeout(() => {
+      this.showDownloadPopup = true;
+    }, 800);
+  }
+
+  closePopup(): void {
+    this.showDownloadPopup = false;
+  }
 
   goBack(): void {
     this.location.back();

@@ -180,3 +180,39 @@
 
     </div>
 </section>
+
+<!-- DOWNLOAD POPUP -->
+<div
+  *ngIf="showDownloadPopup"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4"
+>
+  <div
+    class="w-full max-w-md rounded-2xl bg-neutral-900 border border-neutral-700 p-6 text-center animate-fade-in"
+  >
+    <h2 class="text-xl font-semibold text-white mb-2">
+      Check Your Inbox!
+    </h2>
+
+    <p class="text-sm text-neutral-300 mb-6">
+      Your free guide is on the way.<br />
+      Can't wait? Download it instantly below.
+    </p>
+
+    <a
+      href="Bricktales-blueprints-culture-2-1.pdf"
+      download
+      class="inline-flex items-center justify-center gap-2 rounded-full bg-red-500 px-6 py-3
+             text-sm font-semibold text-black hover:bg-red-400 transition"
+    >
+      <i class="fa-solid fa-file-arrow-down"></i>
+      Download PDF Now
+    </a>
+
+    <button
+      (click)="closePopup()"
+      class="mt-4 block w-full text-xs text-neutral-400 hover:text-white transition"
+    >
+      No thanks, I’ll check my email
+    </button>
+  </div>
+</div>
